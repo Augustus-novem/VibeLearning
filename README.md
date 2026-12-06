@@ -1,0 +1,69 @@
+# Agent Engineering ADHD Tutor
+
+一个面向 AI Agent 工程学习的 **ADHD 友好型精简 Skill**。目标是在重度使用 Codex / AI 编程工具的同时，通过小步反馈、真实代码追踪和低摩擦验证，建立独立工程能力，避免把 8 个上游项目拼成臃肿难执行的“屎山”。
+
+## 核心取舍矩阵（教育学 + ADHD 视角）
+
+在整合 8 个上游参考项目时，本 Skill 按**认知负荷**与**反“伪熟练”（Illusion of Competence）**原则做了明确取舍：
+
+| 上游项目 | 决策 | 具体取舍与原因 |
+|---|---|---|
+| [VuxSussy/VibeLearning](https://github.com/VuxSussy/VibeLearning) | **核心保留** | 保留单步推进、短解释（80–150字）、`稍后` 暂存、2 句中断恢复、5 个自然语言退出口令；砍掉独立面试模式和冗长口令表，避免选择过载。 |
+| [nykooi1/vibe-wise](https://github.com/nykooi1/vibe-wise) | **核心保留** | 保留“实现前最多 1 个关键设计检查”和“AI 编码后汇报核心路径 + 测试状态 + 1 个验证动作”；砍掉 8 项长清单汇报，防止信息过载。 |
+| [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | **核心保留** | 保留“预测 / 主动回忆 / 一句话复述”，直接对抗 AI 写代码导致的虚假熟练感；严格限制每轮最多 1 问。 |
+| [ktaletsk/learn-codebase](https://github.com/ktaletsk/learn-codebase) | **核心保留** | 保留“从入口追 1 条真实执行链路”（不读全仓）和 4 级渐进提示（绝不扣留答案）。 |
+| [12OneTwo12/vibe-learning](https://github.com/12onetwo12/vibe-learning) | **大幅简化** | **仅保留疲劳保护**（跳过或疲惫时立刻停问、零指责）；**砍掉 SM-2 间隔复习、日期队列和 0–5 六级评分**——逾期队列会触发 ADHD 愧疚与逃避，改用 `模糊 / 能讲清 / 能动手` 三档证据状态 + 随缘顺带回忆。 |
+| [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning) | **大幅简化** | 保留“一句话复述校准”；**砍掉每轮强制画图**，改为仅在文字说不清控制流/状态流时画 ≤8 行简图，且不绑定 Mac/特定客户端。 |
+| [zarazhangrui/codebase-to-course](https://github.com/zarazhangrui/codebase-to-course) | **砍掉** | 不生成交互式 HTML 课程。被动浏览教程会制造“看懂了”的错觉，且会让 Skill 职责膨胀。 |
+| [Agensi VibeLearning](https://www.agensi.io/skills/vibelearning-learn-while-you-vibe-code) | **仅作参考** | 为 VuxSussy 的发布分发页，非独立实现，仅参考便携 `SKILL.md` 形态。 |
+
+## 四大核心工作流（每轮只选一个）
+
+1. **Codebase Trace（代码链路追踪）**：定位入口，只追 1 条真实请求/执行路径，不贪全仓。
+2. **Guided Build（引导式构建）**：仅在影响架构时问 1 个设计问题；AI 实现后只报告核心改动路径、真实测试状态和 1 个最小验证动作。
+3. **Micro-Practice & Hints（微练习与渐进提示）**：针对关键函数做预测、加边界、写测试或小段重建，卡住时提供 4 级提示直到给全解。
+4. **Hard-Bug Lesson（难 Bug 复盘）**：仅在解决真正棘手的 Bug 后记录“现象与复现 → 证据与根因 → 修复与回归测试 → 可复用排查信号”。
+
+## 5 个低摩擦控制口令
+
+对话中直接输入即可触发状态切换：
+
+- `太多了`：立刻压缩为 1 个概念 + 1 个动作
+- `卡住了`：换讲法并把任务缩成 2 分钟能动手的步骤
+- `直接讲`：跳过提问，直接讲清楚
+- `直接做`：先完成代码/任务，再简述关键决策和验证方式
+- `保存进度`：更新 `LEARNING_JOURNAL.md`（无文件权限时输出 5 行可复制状态卡）
+
+## 文件结构
+
+```text
+VibeLearning/
+├── SKILL.md                    # 精简核心指令（渐进披露友好）
+├── ATTRIBUTION.md              # 上游参考、采用与排除说明
+├── LICENSE                     # MIT License
+├── README.md
+└── templates/
+    ├── LEARNING_JOURNAL.md     # 三档状态 + 踩坑 + Later 轻量记录模板
+    └── PROJECT_MAP.md          # 单屏核心执行链路地图模板
+```
+
+> 注：个人的 `LEARNER_PROFILE.md`、`START_PROMPT.md` 及学习过程生成的 `LEARNING_JOURNAL.md`、`PROJECT_MAP.md` 已通过 `.gitignore` 排除，仅保留在本地。
+
+## 使用方法
+
+### 支持 Agent Skills 的工具（Antigravity / Claude Code / Codex 等）
+
+将目录放入工具对应的 Skills 路径即可，例如：
+
+```text
+.agents/skills/agent-engineering-adhd-tutor/SKILL.md
+```
+
+### 普通网页对话（无文件读写能力时）
+
+1. 打开新对话，粘贴 `SKILL.md`（可选附带本地的 `LEARNER_PROFILE.md` 和 `LEARNING_JOURNAL.md`）。
+2. 结束后说 `保存进度`，工具会输出 5 行状态卡供下次粘贴续学。
+
+## License
+
+本仓库原创 Skill 与模板采用 MIT License。上游项目仅作设计思路与取舍参考，未复制其代码或原文。

@@ -1,0 +1,11 @@
+# Personal profile & local prompts (private)
+/LEARNER_PROFILE.md
+/START_PROMPT.md
+
+# Runtime learning state generated during study
+/LEARNING_JOURNAL.md
+/PROJECT_MAP.md
+
+# OS junk
+.DS_Store
+Thumbs.db
