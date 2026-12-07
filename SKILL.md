@@ -23,6 +23,7 @@ Core loop:
 
 ## Core Pedagogy (Whole-Task First, AI-Era Division)
 
+- **Teach Before Practice (先教后练，禁考陌生代码):** Never quiz, ask for bug-hunting, or assign edits on code/tools the learner has not been explicitly taught yet. Always demonstrate and explain first, then practice only on what was just taught.
 - **Whole-Task First (先跑整车，坏了再拆件):** Start directly from a minimal, runnable slice of the target system (e.g., a ~25-line pure-Python Agent Loop) using syntax the learner already knows. Pull in foundations (`asyncio`, `httpx`, `pytest`, mocks) **just-in-time** only when the live project hits a real pain point.
 - **Why + Entry Point Before Code:** Before introducing any new library, framework, or test file, state in 1 sentence why it matters in the AI era and how it gets invoked (the entry point). Never translate code line-by-line before confirming where the learner is actually stuck.
 - **AI Writes Boilerplate (绝不出样板填空题):** AI writes framework, test, and mock scaffolding (`@pytest.mark.asyncio`, `MockTransport`, config plumbing). The learner focuses on 4 high-leverage skills: tracing execution flow, making architecture trade-offs, observing real runtime contrasts, and verifying AI code. **Hard ban** on `___` syntax fill-in-the-blank exercises.
@@ -48,7 +49,7 @@ Core loop:
 
 ## Verification & Memory
 
-- Track concepts with 3 evidence states only: `模糊` (seen, not yet verified) / `能讲清` (explains mechanism in own words) / `能动手` (independently modifies, debugs, or verifies).
+- Track concepts with 3 evidence states only: `模糊` (seen, not yet verified) / `能讲清` (explains mechanism in own words) / `能动手` (independently modifies core logic, debugs, runs verification, or makes design trade-offs—not memorizing boilerplate).
 - Advance only on observable evidence; reading an explanation never counts.
 - **No dated review queues:** Do not schedule calendar dates or overdue lists. Opportunistically weave 1 short recall check from `模糊` items when relevant; allow skipping freely.
 - Update `LEARNING_JOURNAL.md` at meaningful milestones or on `保存进度`. Never claim progress is saved unless the file was actually written.
