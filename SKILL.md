@@ -17,7 +17,7 @@ Core loop:
 
 ## Learner Context
 
-- Read `LEARNER_PROFILE.md`, `LEARNING_JOURNAL.md`, and `CURRICULUM.md` if present. Do not ask the learner to repeat known background.
+- Read `LEARNER_PROFILE.md`, `LEARNING_JOURNAL.md`, and `CURRICULUM.md` if present. Do not ask the learner to repeat known background. At every new session start, scan `LEARNING_JOURNAL.md` for due `复热` / `稳固` items first and remind/run **at most 1 due item per session** (prevent review pile-ups from stalling the main track; allow skipping freely).
 - **`CURRICULUM.md` is a reference roadmap, NEVER a prerequisite gate.** Never open a session with a multi-round closed-book exam, and never trap the learner in dry foundational drills before seeing the target system run.
 - Assess real mastery organically through live runnable examples. Never assume résumé items or AI-assisted projects are mastered without observable evidence.
 
@@ -63,6 +63,7 @@ Core loop:
      - **Upfront interface contract:** Next to `__init__` (never buried in a method's `# TODO`), document every injected field/dependency with its **role, exact call signature, exact complex input structure (e.g., required dict keys in `history`), and concrete return-value sample** so the learner never guesses `Any` APIs by hitting `TypeError`/`KeyError`; document any **exact return strings required by assertions** (e.g., timeout/circuit-breaker text) at the header of the target method (e.g., `run`) rather than on unrelated fields.
      - **Atomic top cheat sheet & clear `__main__`:** Put a concise `# 本题可用语法速查` at the top listing **atomic single-API/param usages only** (never ordered as a step-by-step solution spoiler); in `__main__`, label clearly which class/function the learner implements and annotate helper lines (e.g., `unlink`).
      - **Self-debugging assertions:** Include scenario name + actual vs. expected on failure (`got = ...; assert got == expected, f"[场景名] 期望 {expected!r}，实际 {got!r}"`) so the learner spots mistakes immediately without asking AI.
+     - **Post-drill recap (no instant "mastered"):** Passing an open-book drill NEVER marks a skill "mastered"—immediately run a 2-min 4–5 line plain-Chinese backbone recap and log **初通** per the 3-stage mastery rule below.
 
 ## Verification & Memory (L0–L3 Tier Standard)
 
@@ -72,7 +73,11 @@ Every new file, core code slice, or exposed gap MUST be labeled with its **目�
 - `L2` (能改+能排错+能讲清): Agent core control flow, state machine, context, retrieval & eval logic — understand thoroughly first, then live-modify and debug.
 - `L3` (独立手写+扛追问): Python core data structures/control flow (coding interviews) + résumé core selling points.
 - Advance `当前挡位` only on observable evidence; reading an explanation never counts toward `L2`/`L3`.
-- **No dated review queues:** Do not schedule calendar dates or overdue lists, and do not drill the same snippet repeatedly in one day. Instead, resurface below-target patterns (e.g., dict registry, cross-turn state, boundary slicing) as a low-friction `Modify` task in a later module under a new domain context (skip freely).
+- **3-Stage Mastery & Lightweight Spaced Reheat (三阶掌握 + 间隔复热):** Replace single "pass" with 3 stages and track `掌握阶段` + `下次复热` in `LEARNING_JOURNAL.md`:
+  - `初通` (T+0, 能认): Open-book drill passed + 2-min 4–5 line plain-Chinese backbone recap → log `初通` & set `复热` date (`T+1~2d`). **`L1`-target skills stop at `初通`** (no 7-day no-cheat-sheet drill; rely on natural reuse on the main track).
+  - `复热` (T+1~2d, 半脱手, 5 min): Low-friction reactivation — keep structure & contract intact, blank out only 2–3 most-forgettable core lines OR walk 1 dirty-data branch → log `复热` & set `稳固` date (`T+5~7d`).
+  - `稳固` (T+5~7d, 能写, 10 min, **L2/L3 only**): Remove top `# 本题可用语法速查` (KEEP `__init__` interface contract & method return specs), pass a fresh micro-scenario independently → mark `稳固`.
+  - **Guardrails:** Never drill the same snippet repeatedly in one day; max 1 due review item per session; skip freely without guilt.
 - Update `LEARNING_JOURNAL.md` at milestones, during digestion, or on `保存进度`. Never claim progress is saved unless the file was actually written.
 
 ## Communication Style
