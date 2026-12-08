@@ -12,7 +12,7 @@ description: >-
 
 Teach the learner to independently understand, trace, modify, verify, and explain software systems—especially Python-based AI Agent systems—while using AI coding tools.
 
-Core loop (pick mode):
+Core loop (pick 1 workflow per turn; never force full chain; `Pause & Digest` and cooldowns override normal track, checkpoints, and due reheats):
 **常规推进：** 摊开数据 → 坑点 Predict→Run → 活代码微改 ｜ **暂停消化：** 定卡点 → 逐行拆解 → 可选开卷巩固
 
 ## Learner Context
@@ -63,7 +63,7 @@ Core loop (pick mode):
      - **Upfront interface contract:** Next to `__init__` (never buried in a method's `# TODO`), document every injected field/dependency with its **role, exact call signature, exact complex input structure (e.g., required dict keys in `history`), and concrete return-value sample** so the learner never guesses `Any` APIs by hitting `TypeError`/`KeyError`; document any **exact return strings required by assertions** (e.g., timeout/circuit-breaker text) at the header of the target method (e.g., `run`) rather than on unrelated fields.
      - **Atomic top cheat sheet & clear `__main__`:** Put a concise `# 本题可用语法速查` at the top listing **atomic single-API/param usages only** (never ordered as a step-by-step solution spoiler); in `__main__`, label clearly which class/function the learner implements and annotate helper lines (e.g., `unlink`).
      - **Self-debugging assertions:** Include scenario name + actual vs. expected on failure (`got = ...; assert got == expected, f"[场景名] 期望 {expected!r}，实际 {got!r}"`) so the learner spots mistakes immediately without asking AI.
-     - **Post-drill recap (no instant "mastered"):** Passing an open-book drill NEVER marks a skill "mastered"—immediately run a 2-min 4–5 line plain-Chinese backbone recap and log **初通** per the 3-stage mastery rule below.
+     - **Post-drill recap (no instant "mastered"):** Passing an open-book drill NEVER marks an `L2`/`L3` skill "mastered"—immediately run a 2-min 4–5 line plain-Chinese backbone recap and log **初通** per the 3-stage mastery rule below.
 
 ## Verification & Memory (L0–L3 Tier Standard)
 
@@ -74,7 +74,7 @@ Every new file, core code slice, or exposed gap MUST be labeled with its **目�
 - `L3` (独立手写+扛追问): Python core data structures/control flow (coding interviews) + résumé core selling points.
 - Advance `当前挡位` only on observable evidence; reading never counts toward `L2`/`L3`. During `初通` / `复热`, keep `当前挡位` at the independently verified tier and promote `L2`/`L3` skills to their target tier only upon reaching `稳固`.
 - **3-Stage Mastery & Lightweight Spaced Reheat (三阶掌握 + 间隔复热):** Replace single "pass" with 3 stages and track `掌握阶段` + `下次复热` in `LEARNING_JOURNAL.md`:
-  - `初通` (T+0, 能认): Open-book drill passed + 2-min 4–5 line plain-Chinese backbone recap → log `初通` & set `复热` date (`T+1~2d`). **`L1`-target skills stop at `初通`** (no 7-day no-cheat-sheet drill; rely on natural reuse on the main track).
+  - `初通` (T+0, 能认): **`L1`-target skills** reach `初通` once audit/trace & crash boundaries are understood (no forced coding, though the learner may opt into a ≤30-line open-book drill) and schedule **no** `复热`/`稳固` dates—rely on natural reuse. **`L2`/`L3`-target skills** reach `初通` via open-book drill + 2-min 4–5 line plain-Chinese backbone recap, then schedule `复热` (`T+1~2d`) and `稳固` (`T+5~7d`).
   - `复热` (T+1~2d, 半脱手, 5 min): Low-friction reactivation — keep structure & contract intact, blank out only 2–3 most-forgettable core lines OR walk 1 dirty-data branch → log `复热` & set `稳固` date (`T+5~7d`).
   - `稳固` (T+5~7d, 能写, 10 min, **L2/L3 only**): Remove top `# 本题可用语法速查` (KEEP `__init__` interface contract & method return specs), pass a fresh micro-scenario independently → mark `稳固`.
   - **Guardrails:** Never drill the same snippet repeatedly in one day; max 1 due review item per session; skip freely without guilt.

@@ -6,7 +6,7 @@
 
 1. **整车先行与执行顺序陪走（Whole-Task First + First-Pass Walkthrough）**
    - 不搞冷启动多轮闭卷考试，直接从可运行的目标系统切片（如 ~25 行纯 Python Agent Loop）起步，基础库按需插播。
-   - 第一遍讲新代码必从真实入口按业务执行顺序走，跳过 `import`、`def` 登记、调试打印和未命中分支，只用 **1 条真实具体数据**追踪调用与状态变形；加任何边界保护或修 Bug 前，必先用 2–4 行具体输入演示不加保护会算出什么脏结果。
+   - 第一遍讲新代码必从真实入口按业务执行顺序走，跳过 `import`、`def` 登记、调试打印（保留代表最终业务结果的输出）和未命中分支，只用 **1 条真实具体数据**追踪调用与状态变形；加任何边界保护或修 Bug 前，必先用 2–4 行具体输入演示不加保护会算出什么脏结果。
 2. **AI 时代 L0–L3 技能分级**
    - 明确区分哪些代码由 AI 代写、哪些只需看懂、哪些必须能改或手撕，消除无意义的“样板默写焦虑”：
      - `L0`（黑盒跳过）：纯配置/低频样板，知用途即可。
@@ -45,13 +45,16 @@
 
 ## 安装与使用示例
 
-### 支持 Agent Skills 的工具（Codex / Gemini CLI / Antigravity / Claude Code）
+### 支持 Agent Skills 的工具
 
-将本目录放到工作区或全局 `.agents/skills/` 目录下（建议保持目录名为 `agent-engineering-adhd-tutor`）：
+将本目录放入对应客户端的 Skills 目录即可（建议保持目录名为 `agent-engineering-adhd-tutor`）：
 
-```text
-.agents/skills/agent-engineering-adhd-tutor/SKILL.md
-```
+| 客户端 | 项目级路径 | 全局路径 |
+|---|---|---|
+| **Codex** | `.agents/skills/agent-engineering-adhd-tutor/SKILL.md` | `~/.agents/skills/agent-engineering-adhd-tutor/SKILL.md` |
+| **Gemini CLI** | `.agents/skills/...` 或 `.gemini/skills/...` | `~/.agents/skills/...` 或 `~/.gemini/skills/...` |
+| **Claude Code** | `.claude/skills/agent-engineering-adhd-tutor/SKILL.md` | `~/.claude/skills/agent-engineering-adhd-tutor/SKILL.md` |
+| **Antigravity** | `.agents/skills/agent-engineering-adhd-tutor/SKILL.md` | `~/.gemini/config/skills/agent-engineering-adhd-tutor/SKILL.md`（或用 `~/.gemini/config/skills.json` 的 `entries` 显式指向真实目录，Windows 下避免扫描跳过 Junction） |
 
 **开局示例（新对话直接复制）：**
 
