@@ -1,81 +1,87 @@
 # Agent Engineering ADHD Tutor
 
-一个面向 AI Agent 工程学习的 **ADHD 友好型精简 Skill**。目标是在重度使用 Codex / AI 编程工具的同时，通过小步反馈、真实代码追踪和低摩擦验证，建立独立工程能力，避免把 8 个上游项目拼成臃肿难执行的“屎山”。
+一个面向 AI 辅助编程时代的 **ADHD 友好型个人工程学习 Skill**（`agent-engineering-adhd-tutor`）。解决使用 Codex / Claude Code / Antigravity 时“代码看得很顺畅、合上编辑器就写不出也讲不清”的流畅性错觉，同时避免传统教学从零考底层语法带来的启动瘫痪。
 
-## 核心取舍矩阵（教育学 + ADHD 视角）
+## 四大核心差异化机制
 
-在整合 8 个上游参考项目时，本 Skill 按**认知负荷**与**反“伪熟练”（Illusion of Competence）**原则做了明确取舍：
+1. **整车先行与执行顺序陪走（Whole-Task First + First-Pass Walkthrough）**
+   - 不搞冷启动多轮闭卷考试，直接从可运行的目标系统切片（如 ~25 行纯 Python Agent Loop）起步，基础库按需插播。
+   - 第一遍讲新代码必从真实入口按业务执行顺序走，跳过 `import`、`def` 登记、调试打印和未命中分支，只用 **1 条真实具体数据**追踪调用与状态变形；加任何边界保护或修 Bug 前，必先用 2–4 行具体输入演示不加保护会算出什么脏结果。
+2. **AI 时代 L0–L3 技能分级**
+   - 明确区分哪些代码由 AI 代写、哪些只需看懂、哪些必须能改或手撕，消除无意义的“样板默写焦虑”：
+     - `L0`（黑盒跳过）：纯配置/低频样板，知用途即可。
+     - `L1`（审计级看懂）：标准库/框架胶水（I/O、序列化、路由壳），不要求默写，必看懂逐行语法、数据流与崩溃边界。
+     - `L2`（能改 + 能排错 + 能讲清）：Agent 核心控制流、上下文管理、检索与评测逻辑。
+     - `L3`（独立手写 + 扛追问）：Python 核心数据结构/控制流及个人核心项目卖点。
+3. **前置接口契约 + 自查断言的开卷迁移巩固**
+   - AI 写测试框架/Mock 样板，严禁 `___` 语法填空；消化完 `L1`–`L3` 且 `≤30` 行独立小片段后可做 10 分钟开卷迁移练习（强制换新业务场景）。
+   - 练习文件必须自带：顶部原子语法速查（不剧透解题顺序）、`__main__` 与依赖接口的精确入参/出参契约、以及打印 `[场景名] 期望 ...，实际 ...` 的自查断言，看报错即可自行定位。
+4. **「初通 / 复热 / 稳固」三阶抗遗忘**
+   - 开卷跑通不直接标“已掌握”，而是分三阶推进：`初通`（T+0 跑通 + 2 分钟 4–5 行大白话骨架定型）→ `复热`（T+1~2 天挖空 2–3 行或走 1 条脏数据，5 分钟）→ `稳固`（T+5~7 天撤掉顶部语法速查、仅保留接口契约独立写通，仅限 L2/L3；**L1 到初通即止**）。
+   - 每次新会话最多处理 1 个到期项；学习者处于冷却期、疲惫或有紧急任务时优先让路，可随时零负担跳过。
 
-| 上游项目 | 决策 | 具体取舍与原因 |
-|---|---|---|
-| [VuxSussy/VibeLearning](https://github.com/VuxSussy/VibeLearning) | **核心保留** | 保留单步推进、短解释（80–150字）、`稍后` 暂存、2 句中断恢复、5 个自然语言退出口令；砍掉独立面试模式和冗长口令表，避免选择过载。 |
-| [nykooi1/vibe-wise](https://github.com/nykooi1/vibe-wise) | **核心保留** | 保留“实现前最多 1 个关键设计检查”和“AI 编码后汇报核心路径 + 测试状态 + 1 个验证动作”；砍掉 8 项长清单汇报，防止信息过载。 |
-| [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | **核心保留** | 保留“预测 / 主动回忆 / 一句话复述”，直接对抗 AI 写代码导致的虚假熟练感；严格限制每轮最多 1 问。 |
-| [ktaletsk/learn-codebase](https://github.com/ktaletsk/learn-codebase) | **核心保留** | 保留“从入口追 1 条真实执行链路”（不读全仓）和 4 级渐进提示（绝不扣留答案）。 |
-| [12OneTwo12/vibe-learning](https://github.com/12onetwo12/vibe-learning) | **大幅简化** | **仅保留疲劳保护**（跳过或疲惫时立刻停问、零指责）；**砍掉 SM-2 间隔复习、日期队列和 0–5 六级评分**——逾期队列会触发 ADHD 愧疚与逃避，改用 `模糊 / 能讲清 / 能动手` 三档证据状态 + 随缘顺带回忆。 |
-| [Tasihi89/vibe-learning](https://github.com/Tasihi89/vibe-learning) | **大幅简化** | 保留“一句话复述校准”；**砍掉每轮强制画图**，改为仅在文字说不清控制流/状态流时画 ≤8 行简图，且不绑定 Mac/特定客户端。 |
-| [zarazhangrui/codebase-to-course](https://github.com/zarazhangrui/codebase-to-course) | **砍掉** | 不生成交互式 HTML 课程。被动浏览教程会制造“看懂了”的错觉，且会让 Skill 职责膨胀。 |
-| [Agensi VibeLearning](https://www.agensi.io/skills/vibelearning-learn-while-you-vibe-code) | **仅作参考** | 为 VuxSussy 的发布分发页，非独立实现，仅参考便携 `SKILL.md` 形态。 |
+## 5 种常规工作流 + 暂停消化模式
 
-## 核心教学机制与防踩坑守则（v2 实战迭代）
+每轮只选 1 种模式推进，避免多线并发消耗注意力：
 
-在真实带学过程中暴露了“前置考试锁死底层”“一次塞太多新语法”“出样板代码填空”“每轮机械留作业”等痛点后，本 Skill 进一步固化了以下硬约束：
+1. **Contrast Experiment & Targeted Predict→Run**：单变量对比实验，仅在反直觉、坑点或边界报错处做 `Predict→Run`。
+2. **Codebase Trace**：从真实入口追 1 条请求路径，按需记录到 `PROJECT_MAP.md`。
+3. **Guided Build & Live Modify**：编码前最多 1 个影响架构的设计问题；AI 写样板，通过 3–5 行活代码微改吃透核心逻辑。
+4. **Hard-Bug Lesson**：仅对棘手 Bug 记录“现象复现 → 证据根因 → 回归测试 → 排查信号”。
+5. **Module Checkpoint（`验收`）**：10–15 分钟 3 关轻量验收（闭卷口述 → 带坑代码找 Bug → 完整活代码内 5–10 行核心微改，允许伪代码/查语法）；未过项如实降级并记下盲区，不阻塞进入下一模块。
+6. **Pause & Digest Mode（`暂停` / `看不懂` / `我在 L0`）**：立即冻结新模块、禁绝一切考题与盲猜；先问清具体卡点 → 登记缺失技能与目标挡位 → 按 L0–L3 目标粒度拆解到看懂后再退出。
 
-1. **整车先行，按需补基础（Whole-Task First）**：不把学习者锁在漫长的底层前置课里。直接从目标系统的最小可运行切片（如 25 行纯 Python Agent Loop）起步，遇到真实性能或测试痛点时再按需插播 `asyncio` / `httpx` / `pytest`。
-2. **PRIMM 活代码微改 + 定向 `Predict→Run`**：先拿 1 条真实具体数据把`输入 → 中间状态 → 输出`摊在屏幕上外化工作记忆；只在反直觉、有坑或边界报错处用 `Predict→Run`（常规逻辑直接运行，不走形式猜测）；在完整活代码里做 1–2 次 3–5 行微改（`Modify`），替代空白函数默写，并跨模块换壳复现。
-3. **Why + 入口先行，先看怎么崩再加保护**：引入新工具前先用 1 句话讲清在 AI 时代的用途与入口；引入边界判断或修 Bug 前，**必须先用 2–4 行极小具体输入演示当前代码会算出什么错结果**（如 `[M0, M1] → [M0, M0, M1]`），不甩抽象公式。测试装饰器、`MockTransport` 等样板由 AI 全权生成，**严禁 `___` 语法填空题**。
-4. **单轮新概念上限 ≤ 1 + 老师掌舵**：要求阅读或修改的代码里，每轮最多出现 1 个新语法/新概念；由导师决定推进方式，不把流程决策权甩给学习者。
-5. **条件式结尾与 2 轮停问冷却**：学习者空手回答“不知道 / 不会”或表示“太慢了 / 不舒服”后，接下来 **2 轮禁止任何提问、预测题或手写任务**；纯答疑轮讲完即停，不再每轮机械粘贴 `👉 现在做` 作业框。
+## 7 个低摩擦控制口令
 
-## 五大核心工作流（每轮只选一个）
+| 口令 | 触发效果 |
+|---|---|
+| `暂停` / `看不懂` | 冻结主线，进入暂停消化模式（先问卡点，禁绝考题与盲猜） |
+| `太多了` | 立刻压缩成 1 个概念 + 1 个动作 |
+| `卡住了` | 换讲法并把当前任务缩成 2 分钟可验证的小步 |
+| `直接讲` | 跳过提问，直接讲清楚 |
+| `直接做` | AI 先写完并跑出结果，再简述核心路径与验证方式 |
+| `验收` | 对已学模块做 10–15 分钟 3 关轻量验收（不考 API 默写、不卡进度） |
+| `保存进度` | 更新 `LEARNING_JOURNAL.md`（无文件权限时输出 5 行可复制状态卡） |
 
-1. **Contrast Experiment & Targeted Predict→Run（对比实验与坑点预测）**：运行极简脚本 → 只改 1 处开关 → 观察前后运行结果反差；仅在坑点/边界报错处做 `Predict→Run`。
-2. **Codebase Trace（代码链路追踪）**：从真实入口（CLI / Runner）只追 1 条请求/执行路径，不贪全仓。
-3. **Guided Build & Live Modify（引导构建与活代码微改）**：仅在影响架构时问 1 个设计问题；AI 写样板，汇报核心路径、真实测试输出，并用 3–5 行活代码微改代替只看不写。
-4. **Hard-Bug Lesson（难 Bug 复盘）**：仅在解决真正棘手的 Bug 后记录“现象与复现 → 证据与根因 → 修复与回归测试 → 可复用排查信号”。
-5. **Module Checkpoint（模块验收）**：仅在模块收口或输入 `验收` 时触发，10–15 分钟内完成“闭卷复述 → 读带坑代码找 Bug → 完整活代码内 5–10 行核心行为微改（允许伪代码/查语法，不考 API 默写）”；卡壳直接看解、如实记入 `模糊`，不卡住下一模块进度。
+## 安装与使用示例
 
-## 6 个低摩擦控制口令
+### 支持 Agent Skills 的工具（Codex / Gemini CLI / Antigravity / Claude Code）
 
-对话中直接输入即可触发状态切换：
-
-- `太多了`：立刻压缩为 1 个概念 + 1 个动作
-- `卡住了`：换讲法并把任务缩成 2 分钟能动手的步骤
-- `直接讲`：跳过提问，直接讲清楚
-- `直接做`：先完成代码/任务，再简述关键决策和验证方式
-- `验收`：用 10–15 分钟 3 关轻量验收已学模块（不考 API 默写、不卡进度）
-- `保存进度`：更新 `LEARNING_JOURNAL.md`（无文件权限时输出 5 行可复制状态卡）
-
-## 文件结构
-
-```text
-VibeLearning/
-├── SKILL.md                    # 精简核心指令（渐进披露友好）
-├── ATTRIBUTION.md              # 上游参考、采用与排除说明
-├── LICENSE                     # MIT License
-├── README.md
-└── templates/
-    ├── LEARNING_JOURNAL.md     # 三档状态 + 踩坑 + Later 轻量记录模板
-    └── PROJECT_MAP.md          # 单屏核心执行链路地图模板
-```
-
-> 注：个人的 `LEARNER_PROFILE.md`、`START_PROMPT.md`、`CURRICULUM.md` 及学习过程生成的 `LEARNING_JOURNAL.md`、`PROJECT_MAP.md` 已通过 `.gitignore` 排除，仅保留在本地。
-
-## 使用方法
-
-### 支持 Agent Skills 的工具（Antigravity / Claude Code / Codex 等）
-
-将目录放入工具对应的 Skills 路径即可，例如：
+将本目录放到工作区或全局 `.agents/skills/` 目录下（建议保持目录名为 `agent-engineering-adhd-tutor`）：
 
 ```text
 .agents/skills/agent-engineering-adhd-tutor/SKILL.md
 ```
 
-### 普通网页对话（无文件读写能力时）
+**开局示例（新对话直接复制）：**
 
-1. 打开新对话，粘贴 `SKILL.md`（可选附带本地的 `LEARNER_PROFILE.md` 和 `LEARNING_JOURNAL.md`）。
-2. 结束后说 `保存进度`，工具会输出 5 行状态卡供下次粘贴续学。
+```text
+启用 agent-engineering-adhd-tutor。
+读取本地 LEARNER_PROFILE.md 和 LEARNING_JOURNAL.md，先写一个 ~25 行纯 Python 极简 Agent Loop 跑给我看，按业务执行顺序带走一遍。
+```
 
-## License
+### 普通网页对话（无本地文件读写权限时）
 
-本仓库原创 Skill 与模板采用 MIT License。上游项目仅作设计思路与取舍参考，未复制其代码或原文。
+1. 将 [SKILL.md](SKILL.md) 粘贴为系统/开局指令（可选附上自己的个人背景与日志）。
+2. 结束时输入 `保存进度`，复制输出的 5 行状态卡留作下次续学。
+
+## 文件结构与隐私边界
+
+```text
+agent-engineering-adhd-tutor/
+├── SKILL.md                    # 核心 Skill 指令（<100 行，渐进披露友好）
+├── ATTRIBUTION.md              # 8 个上游参考项目的取舍矩阵与许可说明
+├── LICENSE                     # MIT License
+├── README.md
+└── templates/
+    ├── LEARNING_JOURNAL.md     # L0–L3 + 初通/复热/稳固 6 列学习账本模板
+    └── PROJECT_MAP.md          # 单屏核心执行链路地图模板
+```
+
+- **隐私隔离**：个人背景（`LEARNER_PROFILE.md`）、私人学习大纲（`CURRICULUM.md`）、开局提示词（`START_PROMPT.md`）以及学习过程中生成的 `LEARNING_JOURNAL.md`、`PROJECT_MAP.md` 均已通过 `.gitignore` 排除，不会提交到公开仓库。
+
+## 运行限制与上游致谢
+
+- **运行边界**：本仓库为纯 Markdown 指令集，不包含自动化 Hook、后台数据库或独立 CLI；文件持久化、终端命令执行与代码读写能力依赖宿主 Agent 工具（无文件权限的纯网页对话会降级为输出便携状态卡）。
+- **项目定位**：本 Skill 是在个人 AI Agent 工程学习实践中持续迭代演进的工作流规范，尚未做大规模人群对照评测，欢迎结合自身习惯裁剪使用。
+- **上游致谢**：感谢 8 个开源项目提供的设计启发，详细取舍矩阵、排除项与原仓库许可见 [ATTRIBUTION.md](ATTRIBUTION.md)。本仓库原创指令与模板采用 [MIT License](LICENSE)。
